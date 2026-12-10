@@ -16,7 +16,7 @@ Custom Agent Skills for Claude Code.
 ```
 /pr-review-comments-verify 123   # 指摘を検証し pr-123-plan.md を作成
   ↓ 内容を確認し、必要なら方針を修正
-/pr-review-comments-apply 123    # 「対応する」項目だけ実装し、テストして返信案を出力
+/pr-review-comments-apply 123    # 実装対象の指摘だけ実装し、テストして返信案を出力
   ↓ 差分を確認して自分で commit / push、返信を投稿
 ```
 
@@ -104,7 +104,9 @@ claude-skills/
 │   │   └── SKILL.md    # Claude が読む指示
 │   └── pr-review-comments-verify/
 │       ├── README.md
-│       └── SKILL.md
+│       ├── SKILL.md
+│       └── scripts/
+│           └── fetch-pr-review.sh   # レビューコメントの取得（読み取り専用）
 ├── .gitattributes
 └── README.md
 ```
