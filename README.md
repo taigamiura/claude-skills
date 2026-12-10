@@ -8,8 +8,8 @@ Custom Agent Skills for Claude Code.
 
 | スキル | 概要 |
 |---|---|
-| [`pr-review-comments-verify`](skills/pr-review-comments-verify/SKILL.md) | GitHub PR のレビュー指摘を取得し、公式ドキュメントを根拠に妥当性を検証して、対応方針を `pr-<番号>-plan.md` にまとめる。コードは変更しない |
-| [`pr-review-comments-apply`](skills/pr-review-comments-apply/SKILL.md) | `verify` が作った対応方針ファイルに沿って修正を実装し、テスト・Lint を実行して、レビュアーへの返信案を作る。commit / push / コメント投稿はしない |
+| [`pr-review-comments-verify`](skills/pr-review-comments-verify/README.md) | GitHub PR のレビュー指摘を取得し、公式ドキュメントを根拠に妥当性を検証して、対応方針を `pr-<番号>-plan.md` にまとめる。コードは変更しない |
+| [`pr-review-comments-apply`](skills/pr-review-comments-apply/README.md) | `verify` が作った対応方針ファイルに沿って修正を実装し、テスト・Lint を実行して、レビュアーへの返信案を作る。commit / push / コメント投稿はしない |
 
 ### PR レビュー対応の流れ
 
@@ -84,9 +84,10 @@ Copy-Item -Recurse -Force $HOME\claude-skills\skills\* $HOME\.claude\skills\
 ## スキルを追加する
 
 1. `skills/<スキル名>/SKILL.md` を作成する（ディレクトリ名と frontmatter の `name` を一致させる）
-2. 補助ファイルがあれば同じディレクトリに置く
-3. この README の「スキル一覧」に 1 行追加する
-4. `~/.claude/skills/` にコピーして動作を確認する
+2. 同じディレクトリに、スキルの内容を説明する `README.md` を日本語で作成する
+3. 補助ファイルがあれば同じディレクトリに置く
+4. この README の「スキル一覧」に 1 行追加する
+5. `~/.claude/skills/` にコピーして動作を確認する
 
 書き方は公式ドキュメントの [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) を参照してください。
 
@@ -99,8 +100,10 @@ Copy-Item -Recurse -Force $HOME\claude-skills\skills\* $HOME\.claude\skills\
 claude-skills/
 ├── skills/
 │   ├── pr-review-comments-apply/
-│   │   └── SKILL.md
+│   │   ├── README.md   # スキルの説明
+│   │   └── SKILL.md    # Claude が読む指示
 │   └── pr-review-comments-verify/
+│       ├── README.md
 │       └── SKILL.md
 ├── .gitattributes
 └── README.md
